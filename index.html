@@ -166,11 +166,15 @@ nav {
 .cert-icon { font-size:1.6rem; flex-shrink:0; margin-top:2px; }
 .cert-source { font-family:'Fira Code',monospace; font-size:0.68rem; color:var(--nc); letter-spacing:0.1em; margin-bottom:0.35rem; }
 .cert-topics { font-size:0.83rem; color:var(--ts); line-height:1.65; }
-/* FACULTY */
-.faculty-note { background:var(--gb); border:1px solid var(--gbd); border-radius:14px; padding:1.5rem 1.8rem; margin-top:1.5rem; display:flex; align-items:flex-start; gap:1rem; }
-.faculty-note-icon { font-size:1.4rem; flex-shrink:0; margin-top:2px; }
-.faculty-note-text { font-size:0.85rem; color:var(--ts); line-height:1.75; }
-.faculty-note-text strong { color:var(--tp); font-weight:500; }
+/* REFERENCES */
+.ref-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.5rem; }
+.ref-card { background:var(--gb); border:1px solid var(--gbd); border-radius:16px; padding:1.6rem; transition:all 0.3s; }
+.ref-card:hover { border-color:rgba(76,201,240,0.3); transform:translateY(-3px); box-shadow:0 16px 40px rgba(0,0,0,0.35); }
+.ref-name { font-family:'Syne',sans-serif; font-size:1rem; font-weight:700; color:var(--tp); margin-bottom:0.35rem; }
+.ref-role { font-size:0.82rem; color:var(--np); margin-bottom:0.2rem; line-height:1.6; }
+.ref-dept { font-size:0.78rem; color:var(--ts); margin-bottom:0.8rem; line-height:1.6; }
+.ref-email { font-family:'Fira Code',monospace; font-size:0.72rem; color:var(--nc); text-decoration:none; border-bottom:1px solid rgba(0,245,212,0.25); padding-bottom:1px; }
+.ref-email:hover { border-color:var(--nc); }
 /* CLUBS & CONFERENCE */
 .club-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.5rem; }
 .club-card { background:var(--gb); border:1px solid var(--gbd); border-radius:16px; padding:1.2rem; transition:all 0.3s; }
@@ -284,6 +288,7 @@ footer span { color:var(--nc); }
     <li><a href="#clubs">extracurricular</a></li>
     <li><a href="#program">university</a></li>
     <li><a href="#achievements">achievements</a></li>
+    <li><a href="#references">references</a></li>
     <li><a href="#contact">contact</a></li>
   </ul>
 </nav>
@@ -297,7 +302,7 @@ footer span { color:var(--nc); }
       <span class="last">Nakib</span>
     </h1>
     <p class="hero-tagline">
-      <strong>Software Engineering Student</strong> at AIUB &mdash; building intelligent systems at the intersection of algorithms, computer graphics, and machine learning.
+      <strong>Computer Science Student</strong> at AIUB &mdash; building intelligent systems at the intersection of algorithms, computer graphics, and machine learning.
     </p>
     <p class="typewriter-line"><span id="tw"></span><span class="typewriter-cursor"></span></p>
     <div class="hero-ctas">
@@ -336,7 +341,7 @@ footer span { color:var(--nc); }
       <div class="info-chips">
         <span class="chip ac">Dhaka, Bangladesh</span>
         <span class="chip ac">Open to Opportunities</span>
-        <span class="chip">AIUB - Software Engineering</span>
+        <span class="chip">AIUB - Computer Science</span>
         <span class="chip">Blood Group: AB+</span>
         <span class="chip">rezvynakib1244@gmail.com</span>
       </div>
@@ -577,15 +582,6 @@ footer span { color:var(--nc); }
     </div>
   </div>
 
-  <div class="faculty-note reveal">
-    <span class="faculty-note-icon">&#128218;</span>
-    <p class="faculty-note-text">
-      Academic projects and research conducted under the guidance of esteemed faculty including
-      <strong>Theotonius Gomes</strong>, <strong>Dr. Debajyoti Karmaker</strong>, and <strong>Mahfujur Rahman</strong> &mdash;
-      with active collaboration across departmental peer groups and advanced coursework.
-    </p>
-  </div>
-
 </section>
 
 <!-- CLUB ACTIVITIES -->
@@ -652,6 +648,32 @@ footer span { color:var(--nc); }
       <div class="club-photo cert-frame"><img src="somoy_cert.jpg" alt="Somoy Club ideas challenge certificate for volunteer"></div>
       <p class="club-title">Somoy Club Ideas Challenge &mdash; Volunteer Certificate</p>
       <p class="club-desc">Recognized by the Somoy Club with a certificate for contributing as a volunteer in the club's ideas challenge.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section class="sec" id="references">
+  <div class="sec-label">references</div>
+  <h2 class="sec-title">References</h2>
+  <div class="ref-grid reveal">
+    <div class="ref-card">
+      <p class="ref-name">Mahfujur Rahman</p>
+      <p class="ref-role">Faculty</p>
+      <p class="ref-dept">American International University-Bangladesh (AIUB)</p>
+      <a class="ref-email" href="mailto:mahfuj@aiub.edu">mahfuj@aiub.edu</a>
+    </div>
+    <div class="ref-card">
+      <p class="ref-name">Sajid</p>
+      <p class="ref-role">Faculty</p>
+      <p class="ref-dept">American International University-Bangladesh (AIUB)</p>
+      <a class="ref-email" href="mailto:sajid@aiub.edu">sajid@aiub.edu</a>
+    </div>
+    <div class="ref-card">
+      <p class="ref-name">Nyme Ahmed</p>
+      <p class="ref-role">Lecturer, Faculty</p>
+      <p class="ref-dept">Department of Computer Science<br>American International University-Bangladesh (AIUB)</p>
+      <a class="ref-email" href="mailto:nyme.ahmed@aiub.edu">nyme.ahmed@aiub.edu</a>
     </div>
   </div>
 </section>
@@ -745,7 +767,7 @@ else if (h >= 12 && h < 17) g.textContent = '// Good Afternoon! — Glad you are
 else g.textContent = '// Good Evening! — Let\'s build something great.';
 // TYPEWRITER
 const phrases = [
-  'Software Engineering Student @ AIUB',
+  'Computer Science Student @ AIUB',
   'C++ | OpenGL | Graphics Programmer',
   'Python | ML | Deep Learning',
   'Building intelligent systems...'
