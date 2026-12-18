@@ -256,17 +256,17 @@ function overlay(title, line2, line3){
 
 function loop(){ update(); draw(); anim = requestAnimationFrame(loop); }
 
-function startGame(){ reset(true); }
+function startGame(){ reset(true); launch(); }
 function togglePause(){ if(!running) return; paused = !paused; pauseBtn.textContent = paused ? 'Resume' : 'Pause'; }
 
-startBtn.addEventListener('click', () => { if (!running) reset(true); else { reset(true); } });
+startBtn.addEventListener('click', () => { startGame(); });
 pauseBtn.addEventListener('click', togglePause);
 
 window.addEventListener('keydown', (e) => {
   const k = e.key.toLowerCase();
   if (k === 'arrowleft' || k === 'a') { leftHeld = true; e.preventDefault(); }
   if (k === 'arrowright' || k === 'd') { rightHeld = true; e.preventDefault(); }
-  if (k === ' '){ e.preventDefault(); if (!running) { reset(true); } else if (waitingLaunch) { launch(); } else { togglePause(); } }
+  if (k === ' '){ e.preventDefault(); if (!running) { startGame(); } else if (waitingLaunch) { launch(); } else { togglePause(); } }
 });
 window.addEventListener('keyup', (e) => {
   const k = e.key.toLowerCase();
@@ -280,7 +280,7 @@ canvas.addEventListener('mousemove', (e) => {
   const x = (e.clientX - rect.left) * scaleX;
   paddle.x = Math.max(0, Math.min(W - paddle.w, x - paddle.w/2));
 });
-canvas.addEventListener('click', () => { if (!running) reset(true); else if (waitingLaunch) launch(); });
+canvas.addEventListener('click', () => { if (!running) startGame(); else if (waitingLaunch) launch(); });
 canvas.addEventListener('touchmove', (e) => {
   e.preventDefault();
   const rect = canvas.getBoundingClientRect();
@@ -288,7 +288,7 @@ canvas.addEventListener('touchmove', (e) => {
   const x = (e.touches[0].clientX - rect.left) * scaleX;
   paddle.x = Math.max(0, Math.min(W - paddle.w, x - paddle.w/2));
 }, {passive:false});
-canvas.addEventListener('touchstart', (e) => { if (!running) { reset(true); } else if (waitingLaunch) { launch(); } }, {passive:true});
+canvas.addEventListener('touchstart', (e) => { if (!running) { startGame(); } else if (waitingLaunch) { launch(); } }, {passive:true});
 
 function hold(btn, on, off){
   btn.addEventListener('mousedown', on); btn.addEventListener('mouseup', off); btn.addEventListener('mouseleave', off);
@@ -297,8 +297,8 @@ function hold(btn, on, off){
 }
 hold(document.getElementById('leftBtn'), ()=>leftHeld=true, ()=>leftHeld=false);
 hold(document.getElementById('rightBtn'), ()=>rightHeld=true, ()=>rightHeld=false);
-document.getElementById('launchBtn').addEventListener('click', ()=>{ if(!running) reset(true); else if(waitingLaunch) launch(); });
-document.getElementById('launchBtn').addEventListener('touchstart', (e)=>{ e.preventDefault(); if(!running) reset(true); else if(waitingLaunch) launch(); }, {passive:false});
+document.getElementById('launchBtn').addEventListener('click', ()=>{ if(!running) startGame(); else if(waitingLaunch) launch(); });
+document.getElementById('launchBtn').addEventListener('touchstart', (e)=>{ e.preventDefault(); if(!running) startGame(); else if(waitingLaunch) launch(); }, {passive:false});
 
 // initial state
 paddle = makePaddle(); ball = makeBall(true); bricks = buildBricks(1); score = 0; lives = 3; level = 1; running = false; paused = false; waitingLaunch = true;
