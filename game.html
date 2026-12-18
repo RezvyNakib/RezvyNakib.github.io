@@ -1,0 +1,212 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Play — Rezvy Nakib</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Fira+Code:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--nc:#00f5d4;--np:#b16cea;--nb:#4cc9f0;--gb:rgba(255,255,255,0.04);--gbd:rgba(255,255,255,0.10);--bg:#050810;--tp:#eef0f8;--ts:#8b93b8;--tm:#3d4466;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--tp);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 60% 50% at 15% 10%,rgba(76,201,240,0.07) 0%,transparent 70%),radial-gradient(ellipse 50% 60% at 85% 85%,rgba(177,108,234,0.08) 0%,transparent 70%)}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.1rem 2rem;display:flex;align-items:center;justify-content:space-between;background:rgba(5,8,16,0.78);backdrop-filter:blur(24px);border-bottom:1px solid var(--gbd)}
+.nav-logo{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:var(--tp);text-decoration:none}
+.nav-logo span{background:linear-gradient(135deg,var(--nc),var(--np));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.back{font-family:'Fira Code',monospace;font-size:0.78rem;color:var(--ts);text-decoration:none;border:1px solid var(--gbd);padding:0.55rem 1rem;border-radius:8px;transition:all .25s}
+.back:hover{color:var(--nc);border-color:rgba(0,245,212,0.35)}
+.wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:7.5rem 1.25rem 3rem;text-align:center}
+.label{font-family:'Fira Code',monospace;font-size:0.72rem;color:var(--nc);letter-spacing:0.15em;margin-bottom:0.7rem;display:flex;align-items:center;justify-content:center;gap:0.7rem}
+.label::before,.label::after{content:'';display:inline-block;width:28px;height:1px;background:var(--nc)}
+h1{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:800;letter-spacing:-0.02em;margin-bottom:0.6rem}
+h1 .g{background:linear-gradient(135deg,var(--nc),var(--nb),var(--np));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sub{color:var(--ts);font-size:0.95rem;margin-bottom:1.6rem;line-height:1.7}
+.hud{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.pill{font-family:'Fira Code',monospace;font-size:0.78rem;padding:0.55rem 1rem;border-radius:10px;border:1px solid var(--gbd);background:var(--gb);color:var(--ts)}
+.pill b{color:var(--nc)}
+.board{display:inline-block;padding:10px;border-radius:18px;background:linear-gradient(135deg,rgba(0,245,212,0.18),rgba(177,108,234,0.18));border:1px solid rgba(0,245,212,0.2);box-shadow:0 20px 60px rgba(0,0,0,0.45);max-width:100%}
+canvas{display:block;background:#0a1020;border-radius:10px;max-width:100%;height:auto;touch-action:none}
+.controls{margin-top:1rem;display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap}
+.btn{padding:0.8rem 1.4rem;border-radius:10px;border:1px solid var(--gbd);background:var(--gb);color:var(--tp);font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:0.88rem;cursor:pointer;transition:all .2s}
+.btn:hover{transform:translateY(-2px);border-color:rgba(0,245,212,0.35)}
+.btn.primary{background:linear-gradient(135deg,var(--nc),var(--nb));color:#041018;border:none}
+.hint{margin-top:1rem;font-family:'Fira Code',monospace;font-size:0.72rem;color:var(--tm);line-height:1.8}
+.pad{margin-top:1.2rem;display:none;justify-content:center}
+.pad-grid{display:grid;grid-template-columns:64px 64px 64px;grid-template-rows:64px 64px 64px;gap:8px}
+.pad button{width:64px;height:64px;border-radius:14px;border:1px solid var(--gbd);background:rgba(255,255,255,0.05);color:var(--tp);font-size:1.2rem;cursor:pointer;touch-action:manipulation}
+.pad button:active{background:rgba(0,245,212,0.15);border-color:rgba(0,245,212,0.4)}
+.pad .empty{visibility:hidden}
+@media (max-width:700px){.pad{display:flex}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="index.html">Rezvy Nakib<span>.</span></a>
+  <a class="back" href="index.html">&larr; Back to portfolio</a>
+</nav>
+<div class="wrap">
+  <div class="label">mini game</div>
+  <h1>Neon <span class="g">Snake</span></h1>
+  <p class="sub">Eat the energy orbs, grow longer, and don't crash. A tiny break from scrolling.</p>
+  <div class="hud">
+    <div class="pill">score: <b id="score">0</b></div>
+    <div class="pill">best: <b id="best">0</b></div>
+    <div class="pill">speed: <b id="speed">1</b></div>
+  </div>
+  <div class="board">
+    <canvas id="c" width="480" height="480"></canvas>
+  </div>
+  <div class="controls">
+    <button class="btn primary" id="startBtn">Start / Restart</button>
+    <button class="btn" id="pauseBtn">Pause</button>
+  </div>
+  <p class="hint">Keyboard: Arrow keys or WASD &nbsp;|&nbsp; Mobile: use the D-pad below</p>
+  <div class="pad" aria-label="Touch controls">
+    <div class="pad-grid">
+      <div class="empty"></div><button data-dir="up">&#9650;</button><div class="empty"></div>
+      <button data-dir="left">&#9664;</button><button data-dir="down">&#9660;</button><button data-dir="right">&#9654;</button>
+      <div class="empty"></div><div class="empty"></div><div class="empty"></div>
+    </div>
+  </div>
+</div>
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const scoreEl = document.getElementById('score');
+const bestEl = document.getElementById('best');
+const speedEl = document.getElementById('speed');
+const startBtn = document.getElementById('startBtn');
+const pauseBtn = document.getElementById('pauseBtn');
+const size = 24;
+const tiles = canvas.width / size;
+let snake, dir, nextDir, food, score, best, timer, running, paused, tickMs;
+
+best = Number(localStorage.getItem('snakeBest') || 0);
+bestEl.textContent = best;
+
+function reset() {
+  snake = [{x:10,y:10},{x:9,y:10},{x:8,y:10}];
+  dir = {x:1,y:0}; nextDir = {x:1,y:0};
+  score = 0; tickMs = 130; paused = false; running = true;
+  scoreEl.textContent = score; speedEl.textContent = '1';
+  placeFood();
+  clearInterval(timer);
+  timer = setInterval(step, tickMs);
+  draw();
+  pauseBtn.textContent = 'Pause';
+}
+
+function placeFood() {
+  do {
+    food = {x: Math.floor(Math.random()*tiles), y: Math.floor(Math.random()*tiles)};
+  } while (snake.some(s => s.x === food.x && s.y === food.y));
+}
+
+function setSpeed() {
+  const level = 1 + Math.floor(score / 4);
+  speedEl.textContent = level;
+  const next = Math.max(70, 130 - (level - 1) * 8);
+  if (next !== tickMs) { tickMs = next; clearInterval(timer); timer = setInterval(step, tickMs); }
+}
+
+function step() {
+  if (!running || paused) return;
+  dir = nextDir;
+  const head = {x: snake[0].x + dir.x, y: snake[0].y + dir.y};
+  if (head.x < 0 || head.y < 0 || head.x >= tiles || head.y >= tiles || snake.some(s => s.x === head.x && s.y === head.y)) {
+    gameOver(); return;
+  }
+  snake.unshift(head);
+  if (head.x === food.x && head.y === food.y) {
+    score += 1; scoreEl.textContent = score;
+    if (score > best) { best = score; bestEl.textContent = best; localStorage.setItem('snakeBest', String(best)); }
+    placeFood(); setSpeed();
+  } else {
+    snake.pop();
+  }
+  draw();
+}
+
+function gameOver() {
+  running = false; clearInterval(timer); draw(true);
+}
+
+function roundRect(x,y,w,h,r,fill,stroke){
+  ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+  if(fill) ctx.fill(); if(stroke) ctx.stroke();
+}
+
+function draw(over) {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  // grid
+  ctx.strokeStyle = 'rgba(255,255,255,0.03)';
+  for (let i=0;i<=tiles;i++){ ctx.beginPath(); ctx.moveTo(i*size,0); ctx.lineTo(i*size,canvas.height); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0,i*size); ctx.lineTo(canvas.width,i*size); ctx.stroke(); }
+  // food
+  const fx = food.x*size + size/2, fy = food.y*size + size/2;
+  const glow = ctx.createRadialGradient(fx,fy,2,fx,fy,14);
+  glow.addColorStop(0,'#fff'); glow.addColorStop(0.3,'#00f5d4'); glow.addColorStop(1,'rgba(0,245,212,0)');
+  ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(fx,fy,14,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#00f5d4'; ctx.beginPath(); ctx.arc(fx,fy,6,0,Math.PI*2); ctx.fill();
+  // snake
+  snake.forEach((s,i) => {
+    const p = i / Math.max(1, snake.length-1);
+    ctx.fillStyle = i === 0 ? '#7fffea' : `rgba(${Math.round(76+p*80)},${Math.round(201-p*40)},${Math.round(240-p*60)},0.95)`;
+    roundRect(s.x*size+2, s.y*size+2, size-4, size-4, 6, true, false);
+    if (i === 0) {
+      ctx.fillStyle = '#041018';
+      const ex1 = s.x*size + (dir.x !== -1 ? 14 : 6);
+      const ey1 = s.y*size + (dir.y !== -1 ? 8 : 14);
+      const ex2 = s.x*size + (dir.x !== 1 ? 10 : 18);
+      const ey2 = s.y*size + (dir.y !== 1 ? 16 : 10);
+      ctx.beginPath(); ctx.arc(ex1,ey1,2,0,Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.arc(ex2,ey2,2,0,Math.PI*2); ctx.fill();
+    }
+  });
+  if (!running && over) {
+    ctx.fillStyle = 'rgba(5,8,16,0.72)'; ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#eef0f8'; ctx.font = '800 38px Syne, sans-serif'; ctx.fillText('Game Over', canvas.width/2, canvas.height/2 - 10);
+    ctx.fillStyle = '#00f5d4'; ctx.font = '500 16px "Fira Code", monospace'; ctx.fillText('Score: ' + score + '  •  Best: ' + best, canvas.width/2, canvas.height/2 + 24);
+    ctx.fillStyle = '#8b93b8'; ctx.font = '14px "Space Grotesk", sans-serif'; ctx.fillText('Press Start / Restart to play again', canvas.width/2, canvas.height/2 + 54);
+  } else if (paused) {
+    ctx.fillStyle = 'rgba(5,8,16,0.55)'; ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.textAlign = 'center'; ctx.fillStyle = '#eef0f8'; ctx.font = '800 34px Syne, sans-serif'; ctx.fillText('Paused', canvas.width/2, canvas.height/2);
+  } else if (!running && !over) {
+    ctx.fillStyle = 'rgba(5,8,16,0.45)'; ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.textAlign = 'center'; ctx.fillStyle = '#eef0f8'; ctx.font = '800 30px Syne, sans-serif'; ctx.fillText('Ready?', canvas.width/2, canvas.height/2 - 6);
+    ctx.fillStyle = '#8b93b8'; ctx.font = '14px "Space Grotesk", sans-serif'; ctx.fillText('Hit Start or press any arrow key', canvas.width/2, canvas.height/2 + 24);
+  }
+}
+
+function turn(nx, ny) {
+  if (!running) { if (nx === 1 && ny === 0 || nx === -1 && ny === 0 || nx === 0 && ny === 1 || nx === 0 && ny === -1) reset(); }
+  if ((nx === -dir.x && ny === -dir.y) || (nx === dir.x && ny === dir.y)) return;
+  nextDir = {x:nx, y:ny};
+}
+
+window.addEventListener('keydown', (e) => {
+  const k = e.key.toLowerCase();
+  const map = {arrowup:[0,-1],arrowdown:[0,1],arrowleft:[-1,0],arrowright:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]};
+  if (map[k]) { e.preventDefault(); const [x,y]=map[k]; if (!running) reset(); turn(x,y); }
+  if (k === ' '){ e.preventDefault(); togglePause(); }
+});
+
+function togglePause(){ if(!running) return; paused = !paused; pauseBtn.textContent = paused ? 'Resume' : 'Pause'; draw(); }
+
+startBtn.addEventListener('click', reset);
+pauseBtn.addEventListener('click', togglePause);
+document.querySelectorAll('[data-dir]').forEach(btn => {
+  const m = {up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+  const handler = (e) => { e.preventDefault(); const [x,y]=m[btn.dataset.dir]; if (!running) reset(); turn(x,y); };
+  btn.addEventListener('click', handler);
+  btn.addEventListener('touchstart', handler, {passive:false});
+});
+
+// idle start screen
+snake = [{x:10,y:10},{x:9,y:10},{x:8,y:10}];
+dir = {x:1,y:0}; nextDir = {x:1,y:0};
+score = 0; running = false; paused = false; tickMs = 130;
+placeFood(); draw(false);
+</script>
+</body>
+</html>
