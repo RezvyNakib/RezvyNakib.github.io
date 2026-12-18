@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Play — Rezvy Nakib</title>
+<title>CS Brain Rush — Rezvy Nakib</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Fira+Code:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{--nc:#00f5d4;--np:#b16cea;--nb:#4cc9f0;--gb:rgba(255,255,255,0.04);--gbd:rgba(255,255,255,0.10);--bg:#050810;--tp:#eef0f8;--ts:#8b93b8;--tm:#3d4466;}
+:root{--nc:#00f5d4;--np:#b16cea;--nb:#4cc9f0;--gb:rgba(255,255,255,0.04);--gbd:rgba(255,255,255,0.10);--bg:#050810;--tp:#eef0f8;--ts:#8b93b8;--tm:#3d4466;--bad:#ff6b8a;--good:#5cf2a8;}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--tp);min-height:100vh;overflow-x:hidden}
 body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 60% 50% at 15% 10%,rgba(76,201,240,0.07) 0%,transparent 70%),radial-gradient(ellipse 50% 60% at 85% 85%,rgba(177,108,234,0.08) 0%,transparent 70%)}
@@ -15,28 +15,46 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.1rem 2rem;display:
 .nav-logo span{background:linear-gradient(135deg,var(--nc),var(--np));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .back{font-family:'Fira Code',monospace;font-size:0.78rem;color:var(--ts);text-decoration:none;border:1px solid var(--gbd);padding:0.55rem 1rem;border-radius:8px;transition:all .25s}
 .back:hover{color:var(--nc);border-color:rgba(0,245,212,0.35)}
-.wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:7.5rem 1.25rem 3rem;text-align:center}
+.wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:7.5rem 1.25rem 3rem}
+.hero{text-align:center;margin-bottom:1.5rem}
 .label{font-family:'Fira Code',monospace;font-size:0.72rem;color:var(--nc);letter-spacing:0.15em;margin-bottom:0.7rem;display:flex;align-items:center;justify-content:center;gap:0.7rem}
 .label::before,.label::after{content:'';display:inline-block;width:28px;height:1px;background:var(--nc)}
 h1{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:800;letter-spacing:-0.02em;margin-bottom:0.6rem}
 h1 .g{background:linear-gradient(135deg,var(--nc),var(--nb),var(--np));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.sub{color:var(--ts);font-size:0.95rem;margin-bottom:1.6rem;line-height:1.7}
-.hud{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
-.pill{font-family:'Fira Code',monospace;font-size:0.78rem;padding:0.55rem 1rem;border-radius:10px;border:1px solid var(--gbd);background:var(--gb);color:var(--ts)}
-.pill b{color:var(--nc)}
-.board{display:inline-block;padding:10px;border-radius:18px;background:linear-gradient(135deg,rgba(0,245,212,0.18),rgba(177,108,234,0.18));border:1px solid rgba(0,245,212,0.2);box-shadow:0 20px 60px rgba(0,0,0,0.45);max-width:100%}
-canvas{display:block;background:#0a1020;border-radius:10px;max-width:100%;height:auto;touch-action:none}
-.controls{margin-top:1rem;display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap}
-.btn{padding:0.8rem 1.4rem;border-radius:10px;border:1px solid var(--gbd);background:var(--gb);color:var(--tp);font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:0.88rem;cursor:pointer;transition:all .2s}
+.sub{color:var(--ts);font-size:0.95rem;line-height:1.7;max-width:640px;margin:0 auto}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:0.8rem;margin:1.4rem 0}
+.pill{font-family:'Fira Code',monospace;font-size:0.74rem;padding:0.8rem 0.9rem;border-radius:12px;border:1px solid var(--gbd);background:var(--gb);color:var(--ts);text-align:center}
+.pill b{display:block;color:var(--nc);font-size:1.1rem;margin-top:0.25rem;font-family:'Syne',sans-serif}
+.panel{background:var(--gb);border:1px solid var(--gbd);border-radius:20px;padding:1.6rem;box-shadow:0 20px 60px rgba(0,0,0,0.35)}
+.meta{display:flex;justify-content:space-between;gap:1rem;align-items:center;margin-bottom:1rem;flex-wrap:wrap}
+.tag{font-family:'Fira Code',monospace;font-size:0.68rem;padding:0.35rem 0.7rem;border-radius:20px;border:1px solid rgba(177,108,234,0.3);color:var(--np);background:rgba(177,108,234,0.07)}
+.timer{font-family:'Fira Code',monospace;font-size:0.82rem;color:var(--ts)}
+.timer b{color:var(--nc)}
+.bar{height:8px;background:rgba(255,255,255,0.06);border-radius:99px;overflow:hidden;margin-bottom:1.2rem}
+.bar>span{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--nc),var(--nb));transition:width .25s linear}
+.qnum{font-family:'Fira Code',monospace;font-size:0.72rem;color:var(--tm);margin-bottom:0.6rem}
+.question{font-size:1.15rem;line-height:1.7;font-weight:600;margin-bottom:1.2rem;min-height:3.4em}
+.options{display:grid;gap:0.8rem}
+.opt{width:100%;text-align:left;padding:1rem 1rem;border-radius:12px;border:1px solid var(--gbd);background:rgba(255,255,255,0.03);color:var(--tp);font-family:'Space Grotesk',sans-serif;font-size:0.92rem;line-height:1.55;cursor:pointer;transition:all .2s}
+.opt:hover:not(:disabled){border-color:rgba(0,245,212,0.35);transform:translateY(-1px);background:rgba(0,245,212,0.05)}
+.opt.correct{border-color:rgba(92,242,168,0.7);background:rgba(92,242,168,0.1);color:#dfffee}
+.opt.wrong{border-color:rgba(255,107,138,0.7);background:rgba(255,107,138,0.08);color:#ffdbe3}
+.opt:disabled{cursor:default}
+.feedback{min-height:1.5rem;margin-top:1rem;font-size:0.88rem;color:var(--ts)}
+.feedback.good{color:var(--good)}
+.feedback.bad{color:var(--bad)}
+.actions{display:flex;gap:0.8rem;flex-wrap:wrap;margin-top:1.2rem}
+.btn{padding:0.85rem 1.4rem;border-radius:10px;border:1px solid var(--gbd);background:var(--gb);color:var(--tp);font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:0.88rem;cursor:pointer;transition:all .2s}
 .btn:hover{transform:translateY(-2px);border-color:rgba(0,245,212,0.35)}
 .btn.primary{background:linear-gradient(135deg,var(--nc),var(--nb));color:#041018;border:none}
-.hint{margin-top:1rem;font-family:'Fira Code',monospace;font-size:0.72rem;color:var(--tm);line-height:1.8}
-.pad{margin-top:1.2rem;display:none;justify-content:center}
-.pad-grid{display:grid;grid-template-columns:64px 64px 64px;grid-template-rows:64px 64px 64px;gap:8px}
-.pad button{width:64px;height:64px;border-radius:14px;border:1px solid var(--gbd);background:rgba(255,255,255,0.05);color:var(--tp);font-size:1.2rem;cursor:pointer;touch-action:manipulation}
-.pad button:active{background:rgba(0,245,212,0.15);border-color:rgba(0,245,212,0.4)}
-.pad .empty{visibility:hidden}
-@media (max-width:700px){.pad{display:flex}}
+.result{display:none;text-align:center;padding:1rem 0.5rem}
+.result h2{font-family:'Syne',sans-serif;font-size:2rem;margin-bottom:0.6rem}
+.result p{color:var(--ts);line-height:1.8;margin-bottom:0.5rem}
+.big{font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;background:linear-gradient(135deg,var(--nc),var(--np));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:0.6rem 0}
+.review{margin-top:1.2rem;text-align:left;display:grid;gap:0.7rem}
+.rev{padding:0.9rem 1rem;border-radius:10px;border:1px solid var(--gbd);background:rgba(255,255,255,0.02);font-size:0.84rem;line-height:1.65;color:var(--ts)}
+.rev b{color:var(--tp)}
+@media (max-width:700px){.hud{grid-template-columns:repeat(2,1fr)}.question{font-size:1.03rem}}
 </style>
 </head>
 <body>
@@ -45,168 +63,247 @@ canvas{display:block;background:#0a1020;border-radius:10px;max-width:100%;height
   <a class="back" href="index.html">&larr; Back to portfolio</a>
 </nav>
 <div class="wrap">
-  <div class="label">mini game</div>
-  <h1>Neon <span class="g">Snake</span></h1>
-  <p class="sub">Eat the energy orbs, grow longer, and don't crash. A tiny break from scrolling.</p>
+  <div class="hero">
+    <div class="label">cse mini game</div>
+    <h1>CS <span class="g">Brain Rush</span></h1>
+    <p class="sub">A quick quiz game for CSE students. Answer core CS questions, beat the timer, build your streak, and set a high score.</p>
+  </div>
+
   <div class="hud">
-    <div class="pill">score: <b id="score">0</b></div>
-    <div class="pill">best: <b id="best">0</b></div>
-    <div class="pill">speed: <b id="speed">1</b></div>
+    <div class="pill">score<b id="score">0</b></div>
+    <div class="pill">streak<b id="streak">0</b></div>
+    <div class="pill">lives<b id="lives">3</b></div>
+    <div class="pill">best<b id="best">0</b></div>
   </div>
-  <div class="board">
-    <canvas id="c" width="480" height="480"></canvas>
-  </div>
-  <div class="controls">
-    <button class="btn primary" id="startBtn">Start / Restart</button>
-    <button class="btn" id="pauseBtn">Pause</button>
-  </div>
-  <p class="hint">Keyboard: Arrow keys or WASD &nbsp;|&nbsp; Mobile: use the D-pad below</p>
-  <div class="pad" aria-label="Touch controls">
-    <div class="pad-grid">
-      <div class="empty"></div><button data-dir="up">&#9650;</button><div class="empty"></div>
-      <button data-dir="left">&#9664;</button><button data-dir="down">&#9660;</button><button data-dir="right">&#9654;</button>
-      <div class="empty"></div><div class="empty"></div><div class="empty"></div>
+
+  <div class="panel">
+    <div id="game">
+      <div class="meta">
+        <span class="tag" id="topic">READY</span>
+        <span class="timer">time left: <b id="time">15</b>s</span>
+      </div>
+      <div class="bar"><span id="bar"></span></div>
+      <div class="qnum" id="qnum">Question 1 / 10</div>
+      <div class="question" id="question">Press Start to begin the challenge.</div>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="actions">
+        <button class="btn primary" id="startBtn">Start Game</button>
+        <button class="btn" id="nextBtn" style="display:none">Next Question</button>
+      </div>
+    </div>
+    <div class="result" id="result">
+      <h2>Round Complete</h2>
+      <div class="big" id="finalScore">0</div>
+      <p id="summary"></p>
+      <p id="bestNote"></p>
+      <div class="actions" style="justify-content:center">
+        <button class="btn primary" id="playAgain">Play Again</button>
+        <a class="btn" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">Back to Portfolio</a>
+      </div>
+      <div class="review" id="review"></div>
     </div>
   </div>
 </div>
-<script>
-const canvas = document.getElementById('c');
-const ctx = canvas.getContext('2d');
-const scoreEl = document.getElementById('score');
-const bestEl = document.getElementById('best');
-const speedEl = document.getElementById('speed');
-const startBtn = document.getElementById('startBtn');
-const pauseBtn = document.getElementById('pauseBtn');
-const size = 24;
-const tiles = canvas.width / size;
-let snake, dir, nextDir, food, score, best, timer, running, paused, tickMs;
 
-best = Number(localStorage.getItem('snakeBest') || 0);
+<script>
+const QUESTIONS = [
+  {t:'DSA', q:'Which data structure works on FIFO (First In, First Out)?', o:['Stack','Queue','Tree','Graph'], a:1, e:'A queue removes the earliest inserted element first.'},
+  {t:'DSA', q:'What is the average-case time complexity of binary search?', o:['O(n)','O(log n)','O(n log n)','O(1)'], a:1, e:'Binary search halves the search space each step.'},
+  {t:'DSA', q:'Which traversal visits root, then left, then right?', o:['Inorder','Preorder','Postorder','Level order'], a:1, e:'Preorder is Root -> Left -> Right.'},
+  {t:'DSA', q:'A stack follows which principle?', o:['FIFO','LIFO','Random access','Priority only'], a:1, e:'Stack is Last In, First Out.'},
+  {t:'Algorithms', q:'Which sorting algorithm has O(n log n) average time?', o:['Bubble Sort','Insertion Sort','Merge Sort','Selection Sort'], a:2, e:'Merge sort divides and merges in O(n log n).'},
+  {t:'Algorithms', q:'Which algorithm is used to find the shortest path in a weighted graph with non-negative edges?', o:['DFS','Dijkstra','Kruskal','Prim'], a:1, e:'Dijkstra handles non-negative weighted shortest paths.'},
+  {t:'OOP', q:'Which OOP concept means "many forms"?', o:['Encapsulation','Inheritance','Polymorphism','Abstraction'], a:2, e:'Polymorphism allows one interface with many behaviors.'},
+  {t:'OOP', q:'Wrapping data and methods together is called?', o:['Encapsulation','Compilation','Normalization','Recursion'], a:0, e:'Encapsulation bundles data with the methods that operate on it.'},
+  {t:'DBMS', q:'Which SQL command is used to retrieve data?', o:['GET','SELECT','FETCH','OPEN'], a:1, e:'SELECT reads data from tables.'},
+  {t:'DBMS', q:'A primary key must be:', o:['Nullable','Duplicate','Unique and not null','A foreign key'], a:2, e:'Primary keys uniquely identify rows and cannot be NULL.'},
+  {t:'DBMS', q:'Which normal form removes partial dependency?', o:['1NF','2NF','3NF','BCNF'], a:1, e:'2NF eliminates partial dependency on a composite key.'},
+  {t:'OS', q:'Which is NOT an operating system?', o:['Linux','Windows','Oracle','macOS'], a:2, e:'Oracle is a database/company product, not an OS.'},
+  {t:'OS', q:'A deadlock requires which condition?', o:['No mutual exclusion','Circular wait','Preemption always allowed','No hold and wait'], a:1, e:'Circular wait is one of the four Coffman deadlock conditions.'},
+  {t:'OS', q:'What does CPU scheduling decide?', o:['Which process gets CPU next','Disk size','IP address','Password policy'], a:0, e:'Scheduling picks the next process/thread for CPU time.'},
+  {t:'Networks', q:'Which protocol is used for secure web browsing?', o:['HTTP','FTP','HTTPS','SMTP'], a:2, e:'HTTPS is HTTP over TLS/SSL.'},
+  {t:'Networks', q:'What is the default port for HTTP?', o:['21','25','80','443'], a:2, e:'HTTP uses port 80 by default; HTTPS uses 443.'},
+  {t:'Networks', q:'Which device forwards packets between different networks?', o:['Switch','Router','Hub','Repeater'], a:1, e:'Routers connect and route between networks.'},
+  {t:'Programming', q:'Which language is commonly used with OpenGL in your projects?', o:['Python','C++','PHP','HTML'], a:1, e:'C++ is commonly paired with OpenGL/GLUT.'},
+  {t:'Programming', q:'What does SQL stand for?', o:['Structured Query Language','Simple Query Logic','System Queue Language','Stored Question List'], a:0, e:'SQL = Structured Query Language.'},
+  {t:'Programming', q:'Which of these is a Python web framework?', o:['Laravel','Flask','Spring','Rails'], a:1, e:'Flask is a lightweight Python web framework.'},
+  {t:'C/C++', q:'Which symbol is used for a pointer dereference in C/C++?', o:['&','*','#','$'], a:1, e:'* dereferences a pointer to access the value it points to.'},
+  {t:'C/C++', q:'Which header is commonly used for printf in C?', o:['iostream','stdio.h','stdlib.py','math.js'], a:1, e:'printf is declared in stdio.h.'},
+  {t:'AI/ML', q:'Which task is supervised learning?', o:['Clustering with no labels','Classification with labeled data','Random noise generation','File compression'], a:1, e:'Supervised learning learns from labeled inputs/outputs.'},
+  {t:'AI/ML', q:'Overfitting means a model:', o:['Learns training data too well and fails to generalize','Is too small to train','Has no parameters','Runs only on CPU'], a:0, e:'Overfit models memorize noise and perform poorly on new data.'},
+  {t:'Git', q:'Which command uploads local commits to a remote repository?', o:['git pull','git push','git clone','git init'], a:1, e:'git push sends commits to the remote.'},
+  {t:'Git', q:'Which command creates a local copy of a remote repository?', o:['git fork','git clone','git merge','git status'], a:1, e:'git clone copies a repository locally.'},
+  {t:'Web', q:'Which HTML tag is used for a hyperlink?', o:['<link>','<a>','<href>','<url>'], a:1, e:'The anchor tag <a> creates hyperlinks.'},
+  {t:'Web', q:'CSS is mainly used for:', o:['Database queries','Styling web pages','Compiling code','Server routing'], a:1, e:'CSS controls presentation and layout.'},
+  {t:'Security', q:'Phishing is best described as:', o:['A sorting algorithm','A social-engineering attack to steal information','A firewall rule','A database index'], a:1, e:'Phishing tricks users into revealing sensitive data.'},
+  {t:'Security', q:'A strong password practice is to:', o:['Reuse one password everywhere','Use long unique passwords','Share passwords by email','Use only your name'], a:1, e:'Long, unique passwords reduce credential-stuffing risk.'}
+];
+
+const scoreEl = document.getElementById('score');
+const streakEl = document.getElementById('streak');
+const livesEl = document.getElementById('lives');
+const bestEl = document.getElementById('best');
+const timeEl = document.getElementById('time');
+const barEl = document.getElementById('bar');
+const topicEl = document.getElementById('topic');
+const qnumEl = document.getElementById('qnum');
+const questionEl = document.getElementById('question');
+const optionsEl = document.getElementById('options');
+const feedbackEl = document.getElementById('feedback');
+const startBtn = document.getElementById('startBtn');
+const nextBtn = document.getElementById('nextBtn');
+const gameEl = document.getElementById('game');
+const resultEl = document.getElementById('result');
+const finalScoreEl = document.getElementById('finalScore');
+const summaryEl = document.getElementById('summary');
+const bestNoteEl = document.getElementById('bestNote');
+const reviewEl = document.getElementById('review');
+const playAgain = document.getElementById('playAgain');
+
+const TOTAL = 10;
+const TIME_PER_Q = 15;
+let pool, idx, score, streak, lives, best, timer, timeLeft, answered, mistakes;
+
+best = Number(localStorage.getItem('csBrainBest') || 0);
 bestEl.textContent = best;
 
-function reset() {
-  snake = [{x:10,y:10},{x:9,y:10},{x:8,y:10}];
-  dir = {x:1,y:0}; nextDir = {x:1,y:0};
-  score = 0; tickMs = 130; paused = false; running = true;
-  scoreEl.textContent = score; speedEl.textContent = '1';
-  placeFood();
+function shuffle(arr){ for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; } return arr; }
+
+function startGame(){
+  pool = shuffle([...QUESTIONS]).slice(0, TOTAL);
+  idx = 0; score = 0; streak = 0; lives = 3; mistakes = [];
+  answered = false;
+  scoreEl.textContent = score; streakEl.textContent = streak; livesEl.textContent = lives;
+  resultEl.style.display = 'none'; gameEl.style.display = 'block';
+  startBtn.style.display = 'none'; nextBtn.style.display = 'none';
+  loadQuestion();
+}
+
+function loadQuestion(){
   clearInterval(timer);
-  timer = setInterval(step, tickMs);
-  draw();
-  pauseBtn.textContent = 'Pause';
-}
-
-function placeFood() {
-  do {
-    food = {x: Math.floor(Math.random()*tiles), y: Math.floor(Math.random()*tiles)};
-  } while (snake.some(s => s.x === food.x && s.y === food.y));
-}
-
-function setSpeed() {
-  const level = 1 + Math.floor(score / 4);
-  speedEl.textContent = level;
-  const next = Math.max(70, 130 - (level - 1) * 8);
-  if (next !== tickMs) { tickMs = next; clearInterval(timer); timer = setInterval(step, tickMs); }
-}
-
-function step() {
-  if (!running || paused) return;
-  dir = nextDir;
-  const head = {x: snake[0].x + dir.x, y: snake[0].y + dir.y};
-  if (head.x < 0 || head.y < 0 || head.x >= tiles || head.y >= tiles || snake.some(s => s.x === head.x && s.y === head.y)) {
-    gameOver(); return;
-  }
-  snake.unshift(head);
-  if (head.x === food.x && head.y === food.y) {
-    score += 1; scoreEl.textContent = score;
-    if (score > best) { best = score; bestEl.textContent = best; localStorage.setItem('snakeBest', String(best)); }
-    placeFood(); setSpeed();
-  } else {
-    snake.pop();
-  }
-  draw();
-}
-
-function gameOver() {
-  running = false; clearInterval(timer); draw(true);
-}
-
-function roundRect(x,y,w,h,r,fill,stroke){
-  ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
-  if(fill) ctx.fill(); if(stroke) ctx.stroke();
-}
-
-function draw(over) {
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  // grid
-  ctx.strokeStyle = 'rgba(255,255,255,0.03)';
-  for (let i=0;i<=tiles;i++){ ctx.beginPath(); ctx.moveTo(i*size,0); ctx.lineTo(i*size,canvas.height); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0,i*size); ctx.lineTo(canvas.width,i*size); ctx.stroke(); }
-  // food
-  const fx = food.x*size + size/2, fy = food.y*size + size/2;
-  const glow = ctx.createRadialGradient(fx,fy,2,fx,fy,14);
-  glow.addColorStop(0,'#fff'); glow.addColorStop(0.3,'#00f5d4'); glow.addColorStop(1,'rgba(0,245,212,0)');
-  ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(fx,fy,14,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle = '#00f5d4'; ctx.beginPath(); ctx.arc(fx,fy,6,0,Math.PI*2); ctx.fill();
-  // snake
-  snake.forEach((s,i) => {
-    const p = i / Math.max(1, snake.length-1);
-    ctx.fillStyle = i === 0 ? '#7fffea' : `rgba(${Math.round(76+p*80)},${Math.round(201-p*40)},${Math.round(240-p*60)},0.95)`;
-    roundRect(s.x*size+2, s.y*size+2, size-4, size-4, 6, true, false);
-    if (i === 0) {
-      ctx.fillStyle = '#041018';
-      const ex1 = s.x*size + (dir.x !== -1 ? 14 : 6);
-      const ey1 = s.y*size + (dir.y !== -1 ? 8 : 14);
-      const ex2 = s.x*size + (dir.x !== 1 ? 10 : 18);
-      const ey2 = s.y*size + (dir.y !== 1 ? 16 : 10);
-      ctx.beginPath(); ctx.arc(ex1,ey1,2,0,Math.PI*2); ctx.fill();
-      ctx.beginPath(); ctx.arc(ex2,ey2,2,0,Math.PI*2); ctx.fill();
-    }
+  answered = false;
+  const q = pool[idx];
+  topicEl.textContent = q.t;
+  qnumEl.textContent = `Question ${idx+1} / ${TOTAL}`;
+  questionEl.textContent = q.q;
+  feedbackEl.textContent = '';
+  feedbackEl.className = 'feedback';
+  optionsEl.innerHTML = '';
+  q.o.forEach((opt, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.textContent = opt;
+    b.addEventListener('click', () => pick(i));
+    optionsEl.appendChild(b);
   });
-  if (!running && over) {
-    ctx.fillStyle = 'rgba(5,8,16,0.72)'; ctx.fillRect(0,0,canvas.width,canvas.height);
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#eef0f8'; ctx.font = '800 38px Syne, sans-serif'; ctx.fillText('Game Over', canvas.width/2, canvas.height/2 - 10);
-    ctx.fillStyle = '#00f5d4'; ctx.font = '500 16px "Fira Code", monospace'; ctx.fillText('Score: ' + score + '  •  Best: ' + best, canvas.width/2, canvas.height/2 + 24);
-    ctx.fillStyle = '#8b93b8'; ctx.font = '14px "Space Grotesk", sans-serif'; ctx.fillText('Press Start / Restart to play again', canvas.width/2, canvas.height/2 + 54);
-  } else if (paused) {
-    ctx.fillStyle = 'rgba(5,8,16,0.55)'; ctx.fillRect(0,0,canvas.width,canvas.height);
-    ctx.textAlign = 'center'; ctx.fillStyle = '#eef0f8'; ctx.font = '800 34px Syne, sans-serif'; ctx.fillText('Paused', canvas.width/2, canvas.height/2);
-  } else if (!running && !over) {
-    ctx.fillStyle = 'rgba(5,8,16,0.45)'; ctx.fillRect(0,0,canvas.width,canvas.height);
-    ctx.textAlign = 'center'; ctx.fillStyle = '#eef0f8'; ctx.font = '800 30px Syne, sans-serif'; ctx.fillText('Ready?', canvas.width/2, canvas.height/2 - 6);
-    ctx.fillStyle = '#8b93b8'; ctx.font = '14px "Space Grotesk", sans-serif'; ctx.fillText('Hit Start or press any arrow key', canvas.width/2, canvas.height/2 + 24);
+  nextBtn.style.display = 'none';
+  timeLeft = TIME_PER_Q;
+  timeEl.textContent = timeLeft;
+  barEl.style.width = '100%';
+  timer = setInterval(tick, 1000);
+}
+
+function tick(){
+  timeLeft -= 1;
+  timeEl.textContent = timeLeft;
+  barEl.style.width = Math.max(0, (timeLeft / TIME_PER_Q) * 100) + '%';
+  if (timeLeft <= 0) {
+    clearInterval(timer);
+    if (!answered) pick(-1);
   }
 }
 
-function turn(nx, ny) {
-  if (!running) { if (nx === 1 && ny === 0 || nx === -1 && ny === 0 || nx === 0 && ny === 1 || nx === 0 && ny === -1) reset(); }
-  if ((nx === -dir.x && ny === -dir.y) || (nx === dir.x && ny === dir.y)) return;
-  nextDir = {x:nx, y:ny};
+function pick(choice){
+  if (answered) return;
+  answered = true;
+  clearInterval(timer);
+  const q = pool[idx];
+  const buttons = [...optionsEl.querySelectorAll('.opt')];
+  buttons.forEach((b, i) => {
+    b.disabled = true;
+    if (i === q.a) b.classList.add('correct');
+    if (choice === i && i !== q.a) b.classList.add('wrong');
+  });
+  if (choice === q.a) {
+    streak += 1;
+    const bonus = Math.max(0, timeLeft) * 2;
+    const gained = 10 + bonus + (streak >= 3 ? 5 : 0);
+    score += gained;
+    feedbackEl.textContent = `Correct! +${gained} points. ${q.e}`;
+    feedbackEl.className = 'feedback good';
+  } else {
+    lives -= 1;
+    streak = 0;
+    const msg = choice === -1 ? "Time's up!" : 'Not quite.';
+    feedbackEl.textContent = `${msg} ${q.e}`;
+    feedbackEl.className = 'feedback bad';
+    mistakes.push({q: q.q, a: q.o[q.a]});
+  }
+  scoreEl.textContent = score;
+  streakEl.textContent = streak;
+  livesEl.textContent = lives;
+
+  if (lives <= 0) {
+    nextBtn.textContent = 'See Results';
+    nextBtn.style.display = 'inline-block';
+    nextBtn.onclick = endGame;
+    return;
+  }
+  if (idx === TOTAL - 1) {
+    nextBtn.textContent = 'See Results';
+    nextBtn.style.display = 'inline-block';
+    nextBtn.onclick = endGame;
+  } else {
+    nextBtn.textContent = 'Next Question';
+    nextBtn.style.display = 'inline-block';
+    nextBtn.onclick = () => { idx += 1; loadQuestion(); };
+  }
 }
 
-window.addEventListener('keydown', (e) => {
-  const k = e.key.toLowerCase();
-  const map = {arrowup:[0,-1],arrowdown:[0,1],arrowleft:[-1,0],arrowright:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]};
-  if (map[k]) { e.preventDefault(); const [x,y]=map[k]; if (!running) reset(); turn(x,y); }
-  if (k === ' '){ e.preventDefault(); togglePause(); }
-});
+function endGame(){
+  clearInterval(timer);
+  gameEl.style.display = 'none';
+  resultEl.style.display = 'block';
+  finalScoreEl.textContent = score;
+  const correct = TOTAL - mistakes.length - Math.max(0, 3 - lives) + (lives <= 0 ? 0 : 0);
+  // compute correct count from score isn't reliable; derive from mistakes + unanswered logic simpler:
+  const attempted = idx + 1;
+  const wrongCount = mistakes.length;
+  const rightCount = attempted - wrongCount;
+  summaryEl.textContent = `You answered ${rightCount} out of ${attempted} correctly.`;
+  if (score > best) {
+    best = score;
+    localStorage.setItem('csBrainBest', String(best));
+    bestEl.textContent = best;
+    bestNoteEl.textContent = 'New high score! Nice work.';
+  } else {
+    bestNoteEl.textContent = `Your best score: ${best}.`;
+  }
+  reviewEl.innerHTML = '';
+  if (mistakes.length) {
+    const title = document.createElement('div');
+    title.style.cssText = 'font-family:"Fira Code",monospace;font-size:0.72rem;color:var(--tm);margin-bottom:0.2rem;letter-spacing:0.08em;';
+    title.textContent = 'REVIEW MISSED QUESTIONS';
+    reviewEl.appendChild(title);
+    mistakes.slice(0,6).forEach(m => {
+      const d = document.createElement('div');
+      d.className = 'rev';
+      d.innerHTML = '<b>Q:</b> ' + escapeHtml(m.q) + '<br><b style="color:var(--nc)">Answer:</b> ' + escapeHtml(m.a);
+      reviewEl.appendChild(d);
+    });
+  } else {
+    const d = document.createElement('div');
+    d.className = 'rev';
+    d.innerHTML = '<b style="color:var(--good)">Perfect round!</b> No mistakes to review.';
+    reviewEl.appendChild(d);
+  }
+}
 
-function togglePause(){ if(!running) return; paused = !paused; pauseBtn.textContent = paused ? 'Resume' : 'Pause'; draw(); }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
-startBtn.addEventListener('click', reset);
-pauseBtn.addEventListener('click', togglePause);
-document.querySelectorAll('[data-dir]').forEach(btn => {
-  const m = {up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
-  const handler = (e) => { e.preventDefault(); const [x,y]=m[btn.dataset.dir]; if (!running) reset(); turn(x,y); };
-  btn.addEventListener('click', handler);
-  btn.addEventListener('touchstart', handler, {passive:false});
-});
-
-// idle start screen
-snake = [{x:10,y:10},{x:9,y:10},{x:8,y:10}];
-dir = {x:1,y:0}; nextDir = {x:1,y:0};
-score = 0; running = false; paused = false; tickMs = 130;
-placeFood(); draw(false);
+startBtn.addEventListener('click', startGame);
+playAgain.addEventListener('click', startGame);
 </script>
 </body>
 </html>
