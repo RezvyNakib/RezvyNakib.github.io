@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Truck Driving Simulator — Rezvy Nakib</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Fira+Code:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--nc:#00f5d4;--np:#b16cea;--nb:#4cc9f0;--gb:rgba(255,255,255,0.04);--gbd:rgba(255,255,255,0.10);--bg:#050810;--tp:#eef0f8;--ts:#8b93b8;--tm:#3d4466;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--tp);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 60% 50% at 15% 10%,rgba(76,201,240,0.07) 0%,transparent 70%),radial-gradient(ellipse 50% 60% at 85% 85%,rgba(177,108,234,0.08) 0%,transparent 70%)}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.1rem 2rem;display:flex;align-items:center;justify-content:space-between;background:rgba(5,8,16,0.78);backdrop-filter:blur(24px);border-bottom:1px solid var(--gbd)}
+.nav-logo{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:var(--tp);text-decoration:none}
+.nav-logo span{background:linear-gradient(135deg,var(--nc),var(--np));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.back{font-family:'Fira Code',monospace;font-size:0.78rem;color:var(--ts);text-decoration:none;border:1px solid var(--gbd);padding:0.55rem 1rem;border-radius:8px;transition:all .25s}
+.back:hover{color:var(--nc);border-color:rgba(0,245,212,0.35)}
+.wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:7.2rem 1.25rem 2.5rem;text-align:center}
+.label{font-family:'Fira Code',monospace;font-size:0.72rem;color:var(--nc);letter-spacing:0.15em;margin-bottom:0.7rem;display:flex;align-items:center;justify-content:center;gap:0.7rem}
+.label::before,.label::after{content:'';display:inline-block;width:28px;height:1px;background:var(--nc)}
+h1{font-family:'Syne',sans-serif;font-size:clamp(1.9rem,5vw,3.1rem);font-weight:800;letter-spacing:-0.02em;margin-bottom:0.55rem}
+h1 .g{background:linear-gradient(135deg,var(--nc),var(--nb),var(--np));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sub{color:var(--ts);font-size:0.93rem;margin-bottom:1.15rem;line-height:1.7}
+.hud{display:flex;justify-content:center;gap:0.65rem;flex-wrap:wrap;margin-bottom:0.9rem}
+.pill{font-family:'Fira Code',monospace;font-size:0.74rem;padding:0.55rem 0.9rem;border-radius:10px;border:1px solid var(--gbd);background:var(--gb);color:var(--ts)}
+.pill b{color:var(--nc)}
+.pill.warn b{color:#ff8fb1}
+.banner{font-family:'Fira Code',monospace;font-size:0.78rem;color:var(--nc);background:rgba(0,245,212,0.07);border:1px solid rgba(0,245,212,0.25);border-radius:10px;padding:0.65rem 1rem;margin-bottom:0.9rem;min-height:2.3rem;display:flex;align-items:center;justify-content:center;line-height:1.5}
+.banner.alert{color:#ff8fb1;background:rgba(255,143,177,0.08);border-color:rgba(255,143,177,0.3)}
+.board{display:inline-block;padding:10px;border-radius:18px;background:linear-gradient(135deg,rgba(0,245,212,0.18),rgba(177,108,234,0.18));border:1px solid rgba(0,245,212,0.2);box-shadow:0 20px 60px rgba(0,0,0,0.45);max-width:100%}
+canvas{display:block;background:#0a1020;border-radius:10px;max-width:100%;height:auto;touch-action:none}
+.controls{margin-top:1rem;display:flex;gap:0.7rem;justify-content:center;flex-wrap:wrap}
+.btn{padding:0.78rem 1.35rem;border-radius:10px;border:1px solid var(--gbd);background:var(--gb);color:var(--tp);font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:0.87rem;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block}
+.btn:hover{transform:translateY(-2px);border-color:rgba(0,245,212,0.35)}
+.btn.primary{background:linear-gradient(135deg,var(--nc),var(--nb));color:#041018;border:none}
+.hint{margin-top:1rem;font-family:'Fira Code',monospace;font-size:0.71rem;color:var(--tm);line-height:1.9}
+.hint strong{color:var(--ts);font-weight:500}
+.touch{margin-top:1rem;display:none;gap:0.65rem;justify-content:center;flex-wrap:wrap}
+.touch button{width:74px;height:58px;border-radius:14px;border:1px solid var(--gbd);background:rgba(255,255,255,0.05);color:var(--tp);font-family:'Fira Code',monospace;font-size:0.78rem;touch-action:manipulation}
+.touch button:active{background:rgba(0,245,212,0.18);border-color:rgba(0,245,212,0.45)}
+@media (max-width:700px){.touch{display:flex}.nav-links{display:none}.wrap{padding-top:6.2rem}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="index.html#games">Rezvy Nakib<span>.</span></a>
+  <a class="back" href="index.html#games">&larr; Back to games</a>
+</nav>
+<div class="wrap">
+  <div class="label">playable driving sim</div>
+  <h1>Ultimate <span class="g">Truck Driving</span> Simulator</h1>
+  <p class="sub">Haul cargo across Bangladesh. Manage fuel, dodge traffic, survive the weather, and deliver on time.</p>
+  <div class="hud">
+    <div class="pill">speed: <b id="speed">0</b> km/h</div>
+    <div class="pill">gear: <b id="gear">N</b></div>
+    <div class="pill" id="fuelPill">fuel: <b id="fuel">100%</b></div>
+    <div class="pill" id="healthPill">truck: <b id="health">100%</b></div>
+    <div class="pill">money: <b id="money">0 TK</b></div>
+    <div class="pill">weather: <b id="weather">Sunny</b></div>
+  </div>
+  <div class="banner" id="banner">Mission 01: Cargo Delivery &mdash; Dhaka to Gazipur &bull; Drive north to the delivery zone and slow down to unload.</div>
+  <div class="board">
+    <canvas id="c" width="900" height="560"></canvas>
+  </div>
+  <div class="controls">
+    <button class="btn primary" id="startBtn">Start / Restart</button>
+    <button class="btn" id="pauseBtn">Pause</button>
+    <button class="btn" id="nextBtn">Next Mission</button>
+    <button class="btn" id="weatherBtn">Weather (T)</button>
+    <a class="btn" href="https://github.com/RezvyNakib/RezvyNakib.github.io/tree/main/TruckDrivingSimulator" target="_blank" rel="noopener">Unity 3D Source</a>
+  </div>
+  <p class="hint">
+    <strong>W / &uarr;</strong> accelerate &nbsp;|&nbsp; <strong>S / &darr;</strong> brake &amp; reverse &nbsp;|&nbsp; <strong>A D / &larr; &rarr;</strong> steer &nbsp;|&nbsp; <strong>Space</strong> handbrake<br>
+    <strong>C</strong> camera zoom &nbsp;|&nbsp; <strong>R</strong> reset truck &nbsp;|&nbsp; <strong>E</strong> engine &nbsp;|&nbsp; <strong>T</strong> weather &nbsp;|&nbsp; <strong>H</strong> horn &nbsp;|&nbsp; <strong>F</strong> refuel (at fuel station)<br>
+    Mobile: use the touch buttons below
+  </p>
+  <div class="touch">
+    <button id="leftBtn">&#9664; LEFT</button>
+    <button id="rightBtn">RIGHT &#9654;</button>
+    <button id="gasBtn">GAS</button>
+    <button id="brakeBtn">BRAKE</button>
+  </div>
+</div>
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const $ = id => document.getElementById(id);
+const W = canvas.width, H = canvas.height;
+
+const ROAD_W = 520;
+const ROAD_L = (W - ROAD_W) / 2;
+const ROAD_R = ROAD_L + ROAD_W;
+const LANES = [ROAD_L + 65, ROAD_L + 175, ROAD_L + 285, ROAD_L + 395];
+const PPM = 0.25; // meters per pixel
+const START_Y = 0;
+
+const MISSIONS = [
+  { title:'Mission 01: Cargo Delivery', difficulty:'Easy', route:'Dhaka → Gazipur', cargo:'Food products', distance:650, reward:5000, maxDamage:90 },
+  { title:'Mission 02: Mountain Driving', difficulty:'Medium', route:'Dhaka → Mymensingh', cargo:'Construction materials', distance:900, reward:8500, maxDamage:75 },
+  { title:'Mission 03: Night Delivery', difficulty:'Hard', route:'Chattogram → Cumilla', cargo:'Industrial goods', distance:1150, reward:12000, maxDamage:60, night:true }
+];
+const WEATHERS = ['Sunny','Rain','Foggy'];
+
+let missionIndex = 0, money = Number(localStorage.getItem('truckSimMoney') || 0);
+let truck, fuel, health, speed, angle, engineOn, paused, wideCam, weatherIdx, traffic, scenery, stations, rainDrops;
+let statusMsg = '', statusAlert = false, invuln, done, hornTimer, keys = {}, touch = {left:false,right:false,gas:false,brake:false}, lastT = 0;
+
+function mission(){ return MISSIONS[missionIndex]; }
+function destY(){ return START_Y - mission().distance / PPM; }
+function fmt(n){ return Math.round(n).toLocaleString(); }
+
+function beep(freq, dur){
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    const ac = new AC(), o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sawtooth'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.08, ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
+    o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + dur);
+    setTimeout(()=>ac.close(), (dur+0.1)*1000);
+  }catch(e){}
+}
+
+function buildWorld(){
+  scenery = [];
+  for(let y = START_Y + 700; y > destY() - 1400; y -= 115){
+    for(const side of [-1, 1]){
+      const x = side < 0 ? ROAD_L - 28 - Math.random()*130 : ROAD_R + 28 + Math.random()*130;
+      const type = Math.random() < 0.55 ? 'tree' : (Math.random() < 0.6 ? 'house' : 'sign');
+      scenery.push({x, y, type, size: 26 + Math.random()*34, tint: Math.random()});
+    }
+  }
+  stations = [];
+  for(let d = 320; d < mission().distance - 120; d += 380){
+    stations.push({y: START_Y - d / PPM, used:false});
+  }
+  rainDrops = [];
+  for(let i=0;i<140;i++) rainDrops.push({x:Math.random()*W, y:Math.random()*H, s:6+Math.random()*8});
+}
+
+function resetTruck(full){
+  if(full){ fuel = 100; health = 100; }
+  truck = { x: LANES[3], y: START_Y, w: 54, h: 108 };
+  speed = 0; angle = 0; engineOn = true; paused = false; done = false; invuln = 0;
+  traffic = [];
+  statusAlert = false;
+  $('pauseBtn').textContent = 'Pause';
+  setBanner(mission().title + ' [' + mission().difficulty + '] — ' + mission().route + ' &bull; ' + mission().cargo + '. Reach the delivery zone and slow down to unload.');
+  buildWorld();
+  for(let i=0;i<8;i++) spawnTraffic(truck.y - 120 - i*160);
+  updateHUD();
+}
+
+function setBanner(msg, alert){
+  statusMsg = msg; statusAlert = !!alert;
+  const b = $('banner');
+  b.innerHTML = msg;
+  b.className = 'banner' + (alert ? ' alert' : '');
+}
+
+function spawnTraffic(y){
+  const lane = Math.floor(Math.random()*4);
+  const oncoming = lane < 2;
+  const kind = Math.random() < 0.25 ? 'bus' : 'car';
+  traffic.push({
+    x: LANES[lane], y: y === undefined ? truck.y - 780 - Math.random()*260 : y,
+    w: kind === 'bus' ? 48 : 38, h: kind === 'bus' ? 104 : 72,
+    speed: oncoming ? -(42 + Math.random()*22) : (32 + Math.random()*22),
+    color: ['#4cc9f0','#b16cea','#ffd166','#ff8fb1','#7cf29a'][Math.floor(Math.random()*5)],
+    kind
+  });
+}
+
+function completeMission(){
+  done = true;
+  money += mission().reward;
+  localStorage.setItem('truckSimMoney', String(money));
+  beep(660, 0.18);
+  setBanner('✓ Delivered ' + mission().cargo + '! +' + fmt(mission().reward) + ' TK &bull; Click <strong>Next Mission</strong> or press Space for ' + MISSIONS[(missionIndex+1)%MISSIONS.length].title);
+  updateHUD();
+}
+function failMission(reason){
+  done = true;
+  setBanner('✕ Mission failed — ' + reason + ' &bull; Click <strong>Start / Restart</strong> to try again.', true);
+}
+
+function update(dt){
+  if(paused || done) return;
+  invuln = Math.max(0, invuln - dt);
+  const throttle = (keys.up || touch.gas ? 1 : 0) - (keys.down || touch.brake ? 1 : 0);
+  const steer = (keys.right || touch.right ? 1 : 0) - (keys.left || touch.left ? 1 : 0);
+  const handbrake = !!keys.space;
+
+  if(engineOn && fuel > 0){
+    if(throttle > 0) speed += 24 * dt;
+    else if(throttle < 0) speed -= (speed > 2 ? 52 : 22) * dt;
+    else speed -= Math.sign(speed) * Math.min(Math.abs(speed), 8 * dt);
+  } else {
+    speed -= Math.sign(speed) * Math.min(Math.abs(speed), 12 * dt);
+  }
+  if(handbrake) speed -= Math.sign(speed) * Math.min(Math.abs(speed), 75 * dt);
+  speed = Math.max(-25, Math.min(100, speed));
+  if(Math.abs(speed) < 0.4 && throttle === 0) speed = 0;
+
+  // steering scales with speed so the truck cannot turn while parked
+  const steerRate = 0.75 * Math.min(1, Math.abs(speed) / 18) * (speed < 0 ? -1 : 1);
+  angle += (steer * 0.55 - angle) * Math.min(1, dt * 8);
+  truck.x += steer * steerRate * 175 * dt;
+  if(truck.x < ROAD_L + 32 || truck.x > ROAD_R - 32){
+    truck.x = Math.max(ROAD_L + 32, Math.min(ROAD_R - 32, truck.x));
+    speed *= Math.max(0.85, 1 - dt*1.2);
+    if(invuln <= 0){ health = Math.max(0, health - 4*dt); if(health <= 0) failMission('truck destroyed against the guardrail'); }
+  }
+
+  // fuel consumption
+  if(engineOn && fuel > 0){
+    fuel = Math.max(0, fuel - (0.09 + Math.abs(throttle)*0.34 + speed/100*0.22) * dt);
+    if(fuel <= 0){ engineOn = false; setBanner('Out of fuel! Reach the green fuel station on the right shoulder, or press F to refuel.', true); }
+  }
+
+  // move forward (up = decreasing y)
+  truck.y -= (speed / 3.6) / PPM * dt;
+
+  // traffic
+  for(const v of traffic){
+    v.y -= (v.speed / 3.6) / PPM * dt;
+    if(invuln <= 0 && Math.abs(truck.x - v.x) < (truck.w + v.w)/2 - 6 && Math.abs(truck.y - v.y) < (truck.h + v.h)/2 - 10){
+      const rel = Math.abs(speed - v.speed);
+      health = Math.max(0, health - Math.max(8, rel * 0.9));
+      speed *= 0.35;
+      truck.x += (truck.x < v.x ? -1 : 1) * 14;
+      invuln = 0.9;
+      beep(140, 0.22);
+      if(health <= 0) failMission('truck totaled in a collision');
+      else setBanner('Collision! -' + Math.round(Math.max(8, rel * 0.9)) + '% truck health. Watch the lanes!', true);
+    }
+  }
+  traffic = traffic.filter(v => v.y > truck.y - 1200 && v.y < truck.y + 800);
+  while(traffic.length < 10) spawnTraffic();
+
+  // fuel stations
+  for(const st of stations){
+    if(!st.used && truck.x > ROAD_R - 105 && Math.abs(truck.y - st.y) < 65 && Math.abs(speed) < 35){
+      st.used = true; fuel = 100; engineOn = true;
+      beep(880, 0.14);
+      setBanner('⛽ Refueled to 100% at the station!');
+    }
+  }
+
+  // delivery
+  const dist = (START_Y - truck.y) * PPM;
+  if(dist >= mission().distance){
+    if(Math.abs(speed) <= 20 && health >= 100 - mission().maxDamage){
+      completeMission();
+    } else if(Math.abs(speed) > 20) {
+      setBanner('Delivery zone! Slow down below 20 km/h to unload (currently ' + Math.round(Math.abs(speed)) + ' km/h).', true);
+    } else {
+      failMission('cargo damaged beyond the ' + mission().maxDamage + '% limit');
+    }
+  } else if(!statusAlert && fuel > 15 && health > 35){
+    setBanner(mission().title + ' [' + mission().difficulty + '] — ' + fmt(Math.max(0, mission().distance - dist)) + ' m to ' + mission().route.split('→')[1].trim() + ' &bull; Cargo: ' + mission().cargo);
+  }
+  updateHUD();
+}
+
+function updateHUD(){
+  $('speed').textContent = Math.round(Math.abs(speed));
+  $('gear').textContent = speed < -0.5 ? 'R' : Math.abs(speed) < 1 ? 'N' : Math.min(6, Math.ceil(Math.abs(speed)/16));
+  $('fuel').textContent = Math.round(fuel) + '%';
+  $('health').textContent = Math.round(health) + '%';
+  $('money').textContent = fmt(money) + ' TK';
+  $('weather').textContent = WEATHERS[weatherIdx];
+  $('fuelPill').className = 'pill' + (fuel < 20 ? ' warn' : '');
+  $('healthPill').className = 'pill' + (health < 35 ? ' warn' : '');
+}
+
+function roundRect(x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+}
+
+function drawScenery(camY){
+  // ground
+  ctx.fillStyle = mission().night ? '#0b1a16' : '#12291f';
+  ctx.fillRect(0,0,W,H);
+  // subtle grass stripes
+  ctx.fillStyle = 'rgba(255,255,255,0.015)';
+  for(let y = -((camY*0.5)%80); y < H; y += 80) ctx.fillRect(0,y,W,40);
+  for(const s of scenery){
+    const sy = s.y - camY;
+    if(sy < -100 || sy > H + 100) continue;
+    if(s.type === 'tree'){
+      ctx.fillStyle = '#1c3d2c';
+      ctx.beginPath(); ctx.arc(s.x, sy, s.size*0.75, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#275941';
+      ctx.beginPath(); ctx.arc(s.x - s.size*0.15, sy - s.size*0.15, s.size*0.5, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#4a3322'; ctx.fillRect(s.x-3, sy+s.size*0.5, 6, 14);
+    } else if(s.type === 'house'){
+      ctx.fillStyle = s.tint > 0.5 ? '#2b3552' : '#3b3048';
+      ctx.fillRect(s.x - s.size/2, sy - s.size/2, s.size, s.size*0.9);
+      ctx.fillStyle = 'rgba(255,214,102,0.55)';
+      ctx.fillRect(s.x - s.size/4, sy - s.size/4, 8, 8);
+      ctx.fillRect(s.x + s.size/8, sy - s.size/4, 8, 8);
+    } else {
+      ctx.fillStyle = '#7a6b48'; ctx.fillRect(s.x-2, sy, 4, 26);
+      ctx.fillStyle = '#ffd166'; ctx.fillRect(s.x-11, sy-12, 22, 14);
+    }
+  }
+}
+
+function drawRoad(camY){
+  // shoulders
+  ctx.fillStyle = '#3b3f4a';
+  ctx.fillRect(ROAD_L - 18, 0, ROAD_W + 36, H);
+  // asphalt
+  ctx.fillStyle = '#1c2230';
+  ctx.fillRect(ROAD_L, 0, ROAD_W, H);
+  // edge lines
+  ctx.fillStyle = '#e8ecf5';
+  ctx.fillRect(ROAD_L + 6, 0, 3, H);
+  ctx.fillRect(ROAD_R - 9, 0, 3, H);
+  // lane dashes
+  ctx.fillStyle = 'rgba(255,255,255,0.45)';
+  for(let i=1;i<4;i++){
+    const lx = ROAD_L + i * (ROAD_W/4);
+    for(let y = -((camY)%90) - 90; y < H + 90; y += 90){
+      ctx.fillRect(lx - 2, y, 4, 42);
+    }
+  }
+  // fuel stations
+  for(const st of stations){
+    const sy = st.y - camY;
+    if(sy < -120 || sy > H + 120) continue;
+    ctx.fillStyle = st.used ? 'rgba(120,130,140,0.18)' : 'rgba(124,242,154,0.22)';
+    ctx.fillRect(ROAD_R - 105, sy - 55, 105, 110);
+    ctx.strokeStyle = st.used ? '#5d6675' : '#7cf29a'; ctx.lineWidth = 2;
+    ctx.strokeRect(ROAD_R - 105, sy - 55, 105, 110);
+    ctx.fillStyle = st.used ? '#5d6675' : '#7cf29a';
+    ctx.font = 'bold 13px "Fira Code",monospace'; ctx.textAlign = 'center';
+    ctx.fillText(st.used ? 'USED' : '⛽ FUEL', ROAD_R - 52, sy + 5);
+  }
+  // delivery zone
+  const dy = destY() - camY;
+  if(dy > -150 && dy < H + 150){
+    ctx.fillStyle = 'rgba(0,245,212,0.18)';
+    ctx.fillRect(ROAD_L, dy - 70, ROAD_W, 140);
+    ctx.strokeStyle = '#00f5d4'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(ROAD_L, dy); ctx.lineTo(ROAD_R, dy); ctx.stroke();
+    for(let x=ROAD_L;x<ROAD_R;x+=36){ ctx.fillStyle = 'rgba(0,245,212,0.45)'; ctx.fillRect(x, dy-8, 18, 16); }
+    ctx.fillStyle = '#00f5d4'; ctx.font = 'bold 15px "Fira Code",monospace'; ctx.textAlign = 'center';
+    ctx.fillText('DELIVERY ZONE — SLOW DOWN', W/2, dy - 36);
+  }
+}
+
+function drawVehicle(x, y, w, h, body, isTruck, oncoming){
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.fillStyle = 'rgba(0,0,0,0.35)';
+  roundRect(-w/2+4, -h/2+6, w, h, 8); ctx.fill();
+  if(isTruck){
+    // trailer + cab
+    ctx.fillStyle = '#d9e2f2';
+    roundRect(-w/2, -h/2, w, h*0.66, 5); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineWidth = 1;
+    for(let i=1;i<4;i++){ ctx.beginPath(); ctx.moveTo(-w/2+3, -h/2 + i*h*0.16); ctx.lineTo(w/2-3, -h/2 + i*h*0.16); ctx.stroke(); }
+    ctx.fillStyle = body;
+    roundRect(-w/2+2, h*0.16, w-4, h*0.34, 6); ctx.fill();
+    ctx.fillStyle = '#8fd8f0';
+    ctx.fillRect(-w/2+7, h*0.20, w-14, 10);
+    // wheels
+    ctx.fillStyle = '#0b0e16';
+    ctx.fillRect(-w/2-3, -h*0.40, 5, 18); ctx.fillRect(w/2-2, -h*0.40, 5, 18);
+    ctx.fillRect(-w/2-3, h*0.28, 5, 18); ctx.fillRect(w/2-2, h*0.28, 5, 18);
+    // headlights
+    ctx.fillStyle = '#ffe78a';
+    ctx.fillRect(-w/2+5, h*0.47, 9, 5); ctx.fillRect(w/2-14, h*0.47, 9, 5);
+  } else {
+    ctx.fillStyle = body;
+    roundRect(-w/2, -h/2, w, h, 9); ctx.fill();
+    ctx.fillStyle = '#7fd3ef';
+    roundRect(-w/2+5, -h*0.16, w-10, h*0.24, 4); ctx.fill();
+    ctx.fillStyle = '#0b0e16';
+    ctx.fillRect(-w/2-2, -h*0.35, 4, 14); ctx.fillRect(w/2-2, -h*0.35, 4, 14);
+    ctx.fillRect(-w/2-2, h*0.20, 4, 14); ctx.fillRect(w/2-2, h*0.20, 4, 14);
+    ctx.fillStyle = oncoming ? '#ffe78a' : '#ff6b7a';
+    ctx.fillRect(-w/2+4, oncoming ? h/2-6 : -h/2+2, 8, 4);
+    ctx.fillRect(w/2-12, oncoming ? h/2-6 : -h/2+2, 8, 4);
+  }
+  ctx.restore();
+}
+
+function render(){
+  const camY = truck.y - H * (wideCam ? 0.52 : 0.70);
+  const night = mission().night;
+  drawScenery(camY);
+  drawRoad(camY);
+  for(const v of traffic) drawVehicle(v.x, v.y - camY, v.w, v.h, v.color, v.kind === 'bus', v.speed < 0);
+  if(invuln <= 0 || Math.floor(invuln*12)%2 === 0)
+    drawVehicle(truck.x, truck.y - camY, truck.w, truck.h, '#c92b2b', true, false);
+
+  // headlight cones at night / fog / rain
+  if(night || WEATHERS[weatherIdx] !== 'Sunny'){
+    const sy = truck.y - camY;
+    const grad = ctx.createLinearGradient(0, sy - 70, 0, sy - 290);
+    grad.addColorStop(0, 'rgba(255,238,160,0.35)'); grad.addColorStop(1, 'rgba(255,238,160,0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath(); ctx.moveTo(truck.x-18, sy-55); ctx.lineTo(truck.x-95, sy-290);
+    ctx.lineTo(truck.x+95, sy-290); ctx.lineTo(truck.x+18, sy-55); ctx.closePath(); ctx.fill();
+  }
+  // rain / fog overlay
+  if(WEATHERS[weatherIdx] === 'Rain'){
+    ctx.strokeStyle = 'rgba(160,210,255,0.35)'; ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    for(const r of rainDrops){ ctx.moveTo(r.x, r.y); ctx.lineTo(r.x-3, r.y+r.s); }
+    ctx.stroke();
+  }
+  if(WEATHERS[weatherIdx] === 'Foggy' || night){
+    ctx.fillStyle = night ? 'rgba(4,10,26,0.52)' : 'rgba(180,195,215,0.14)';
+    ctx.fillRect(0,0,W,H);
+  }
+  // minimap / destination bar
+  const dist = Math.max(0, (START_Y - truck.y) * PPM);
+  const pct = Math.min(1, dist / mission().distance);
+  ctx.fillStyle = 'rgba(5,8,16,0.72)'; roundRect(16, H-44, 260, 30, 8); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fillRect(28, H-32, 232, 6);
+  ctx.fillStyle = '#00f5d4'; ctx.fillRect(28, H-32, 232*pct, 6);
+  ctx.fillStyle = '#eef0f8'; ctx.font = '11px "Fira Code",monospace'; ctx.textAlign = 'left';
+  ctx.fillText(fmt(dist) + ' / ' + fmt(mission().distance) + ' m', 28, H-16);
+  if(paused || done){
+    ctx.fillStyle = 'rgba(5,8,16,0.62)'; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle = done ? '#00f5d4' : '#eef0f8';
+    ctx.font = '800 30px "Syne",sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(paused ? 'PAUSED' : (statusAlert ? 'MISSION FAILED' : 'MISSION COMPLETE'), W/2, H/2);
+    ctx.fillStyle = '#8b93b8'; ctx.font = '13px "Fira Code",monospace';
+    ctx.fillText(paused ? 'Press Space or Pause button to resume' : (statusAlert ? 'Press Start / Restart to retry' : 'Press Space or Next Mission to continue'), W/2, H/2 + 32);
+  }
+}
+
+function loop(t){
+  const dt = Math.min(0.05, (t - lastT)/1000 || 0.016);
+  lastT = t;
+  if(WEATHERS[weatherIdx] === 'Rain'){
+    for(const r of rainDrops){ r.y += r.s*9*dt; r.x -= 35*dt; if(r.y > H){ r.y = -10; r.x = Math.random()*W; } }
+  }
+  update(dt);
+  render();
+  requestAnimationFrame(loop);
+}
+
+function togglePause(){
+  if(done) return;
+  paused = !paused;
+  $('pauseBtn').textContent = paused ? 'Resume' : 'Pause';
+}
+function startGame(){ resetTruck(true); }
+function nextMission(){ missionIndex = (missionIndex + 1) % MISSIONS.length; weatherIdx = mission().night ? 2 : 0; resetTruck(true); }
+function cycleWeather(){ weatherIdx = (weatherIdx + 1) % WEATHERS.length; updateHUD(); setBanner('Weather: ' + WEATHERS[weatherIdx] + (mission().night ? ' (night delivery)' : '')); }
+
+$('startBtn').addEventListener('click', startGame);
+$('pauseBtn').addEventListener('click', togglePause);
+$('nextBtn').addEventListener('click', nextMission);
+$('weatherBtn').addEventListener('click', cycleWeather);
+
+window.addEventListener('keydown', e => {
+  const k = e.key.toLowerCase();
+  if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k)) e.preventDefault();
+  keys.up = k === 'w' || k === 'arrowup';
+  keys.down = k === 's' || k === 'arrowdown';
+  keys.left = k === 'a' || k === 'arrowleft';
+  keys.right = k === 'd' || k === 'arrowright';
+  keys.space = k === ' ';
+  if(e.repeat) return;
+  if(k === ' ') { if(done) { if(statusAlert) startGame(); else nextMission(); } else togglePause(); }
+  if(k === 'r') startGame();
+  if(k === 'c') wideCam = !wideCam;
+  if(k === 'e') { engineOn = !engineOn; setBanner(engineOn ? 'Engine started.' : 'Engine stopped. Press E to restart.'); }
+  if(k === 't') cycleWeather();
+  if(k === 'h') beep(320, 0.35);
+  if(k === 'f') { fuel = 100; engineOn = true; setBanner('⛽ Refueled to 100%.'); }
+});
+window.addEventListener('keyup', e => {
+  const k = e.key.toLowerCase();
+  if(k === 'w' || k === 'arrowup') keys.up = false;
+  if(k === 's' || k === 'arrowdown') keys.down = false;
+  if(k === 'a' || k === 'arrowleft') keys.left = false;
+  if(k === 'd' || k === 'arrowright') keys.right = false;
+  if(k === ' ') keys.space = false;
+});
+
+function bindHold(id, prop){
+  const b = $(id);
+  const on = e => { e.preventDefault(); touch[prop] = true; };
+  const off = e => { e.preventDefault(); touch[prop] = false; };
+  b.addEventListener('touchstart', on, {passive:false});
+  b.addEventListener('touchend', off, {passive:false});
+  b.addEventListener('touchcancel', off, {passive:false});
+  b.addEventListener('mousedown', on);
+  window.addEventListener('mouseup', off);
+}
+bindHold('leftBtn','left'); bindHold('rightBtn','right'); bindHold('gasBtn','gas'); bindHold('brakeBtn','brake');
+
+weatherIdx = 0;
+wideCam = false;
+resetTruck(true);
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

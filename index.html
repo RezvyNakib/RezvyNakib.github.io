@@ -150,6 +150,25 @@ nav {
 .proj-video-label::before { content:''; display:inline-block; width:16px; height:1px; background:var(--np); }
 .proj-video { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; border:1px solid var(--gbd); background:#000; box-shadow:0 12px 40px rgba(0,0,0,0.45); }
 .proj-video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+/* GAMES */
+.games-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.5rem; }
+.game-card { background:var(--gb); border:1px solid var(--gbd); border-radius:16px; overflow:hidden; transition:all 0.3s; display:flex; flex-direction:column; }
+.game-card:hover { border-color:rgba(0,245,212,0.3); transform:translateY(-4px); box-shadow:0 20px 50px rgba(0,0,0,0.4); }
+.game-art { height:160px; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; border-bottom:1px solid var(--gbd); }
+.game-art.arcade { background:radial-gradient(circle at 50% 120%,rgba(0,245,212,0.22),transparent 65%),linear-gradient(135deg,#0a1020,#171233); }
+.game-art.truck { background:radial-gradient(circle at 50% 120%,rgba(76,201,240,0.24),transparent 65%),linear-gradient(135deg,#0b1d1a,#101a30); }
+.game-art svg { width:150px; height:110px; filter:drop-shadow(0 12px 22px rgba(0,0,0,0.5)); transition:transform 0.4s; }
+.game-card:hover .game-art svg { transform:translateY(-6px) scale(1.04); }
+.game-body { padding:1.5rem 1.6rem 1.7rem; display:flex; flex-direction:column; flex:1; }
+.game-badge { display:inline-block; align-self:flex-start; font-family:'Fira Code',monospace; font-size:0.62rem; padding:0.22rem 0.65rem; border-radius:4px; background:rgba(177,108,234,0.09); border:1px solid rgba(177,108,234,0.25); color:var(--np); margin-bottom:0.8rem; letter-spacing:0.06em; }
+.game-title { font-family:'Syne',sans-serif; font-size:1.05rem; font-weight:700; color:var(--tp); margin-bottom:0.6rem; }
+.game-desc { font-size:0.83rem; color:var(--ts); line-height:1.7; margin-bottom:1.2rem; flex:1; }
+.game-actions { display:flex; gap:0.7rem; flex-wrap:wrap; }
+.game-btn { display:inline-flex; align-items:center; gap:0.4rem; padding:0.6rem 1.1rem; border-radius:8px; font-family:'Fira Code',monospace; font-size:0.72rem; text-decoration:none; letter-spacing:0.04em; transition:all 0.3s; }
+.game-btn.play { background:linear-gradient(135deg,var(--nc),var(--nb)); color:#041018; font-weight:700; border:none; }
+.game-btn.play:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,245,212,0.35); }
+.game-btn.src { color:var(--nc); border:1px solid rgba(0,245,212,0.3); background:rgba(0,245,212,0.06); }
+.game-btn.src:hover { background:rgba(0,245,212,0.14); border-color:var(--nc); }
 /* EXPERIENCE */
 .exp-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:2.5rem; }
 .exp-card { background:var(--gb); border:1px solid var(--gbd); border-radius:16px; padding:1.8rem; transition:all 0.3s; }
@@ -289,7 +308,7 @@ footer span { color:var(--nc); }
     <li><a href="#program">university</a></li>
     <li><a href="#achievements">achievements</a></li>
     <li><a href="#references">references</a></li>
-    <li><a href="game.html">play</a></li>
+    <li><a href="#games">play</a></li>
     <li><a href="#contact">contact</a></li>
   </ul>
 </nav>
@@ -309,7 +328,7 @@ footer span { color:var(--nc); }
     <div class="hero-ctas">
       <a href="#projects" class="btn-primary">View Projects</a>
       <a href="#contact" class="btn-ghost">Send a Message</a>
-      <a href="game.html" class="btn-ghost">Play Game</a>
+      <a href="#games" class="btn-ghost">Play Game</a>
     </div>
   </div>
   <div class="hero-right">
@@ -552,6 +571,62 @@ footer span { color:var(--nc); }
       </a>
     </div>
 
+  </div>
+</section>
+
+<!-- GAMES -->
+<section class="sec" id="games">
+  <div class="sec-label">games</div>
+  <h2 class="sec-title">Play Games</h2>
+  <p style="color:var(--ts);font-size:0.9rem;line-height:1.7;max-width:640px;margin-bottom:2rem;">Real playable games built for the browser &mdash; no downloads, no sign-up. Pick one and start playing.</p>
+  <div class="games-grid">
+    <div class="game-card reveal">
+      <div class="game-art arcade">
+        <svg viewBox="0 0 160 115" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="12" y="14" width="136" height="86" rx="10" fill="#0a1020" stroke="#00f5d4" stroke-width="2"/>
+          <rect x="24" y="26" width="28" height="12" rx="3" fill="#00f5d4"/>
+          <rect x="56" y="26" width="28" height="12" rx="3" fill="#4cc9f0"/>
+          <rect x="88" y="26" width="28" height="12" rx="3" fill="#b16cea"/>
+          <rect x="120" y="26" width="16" height="12" rx="3" fill="#ff8fb1"/>
+          <rect x="24" y="42" width="28" height="12" rx="3" fill="#7cf29a"/>
+          <rect x="56" y="42" width="28" height="12" rx="3" fill="#ffd166"/>
+          <circle cx="86" cy="74" r="6" fill="#eef0f8"/>
+          <rect x="52" y="88" width="56" height="7" rx="3.5" fill="#00f5d4"/>
+        </svg>
+      </div>
+      <div class="game-body">
+        <span class="game-badge">ARCADE &bull; HTML5 CANVAS</span>
+        <h3 class="game-title">Bug Breaker</h3>
+        <p class="game-desc">Smash the bugs, clear the board, and level up. A fast-paced arcade game for CSE brains with keyboard, mouse, and mobile touch controls.</p>
+        <div class="game-actions">
+          <a href="game.html" class="game-btn play">Play Now <span>&rarr;</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="game-card reveal" style="transition-delay:.15s">
+      <div class="game-art truck">
+        <svg viewBox="0 0 160 115" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M8 96 H152" stroke="#00f5d4" stroke-width="2" stroke-dasharray="12 10" opacity="0.6"/>
+          <rect x="22" y="32" width="78" height="46" rx="5" fill="#d9e2f2"/>
+          <path d="M30 42 H92 M30 54 H92 M30 66 H92" stroke="#8b93b8" stroke-width="2"/>
+          <rect x="100" y="42" width="38" height="36" rx="6" fill="#c92b2b"/>
+          <rect x="106" y="47" width="26" height="12" rx="3" fill="#8fd8f0"/>
+          <circle cx="44" cy="82" r="10" fill="#0b0e16" stroke="#8b93b8" stroke-width="2"/>
+          <circle cx="78" cy="82" r="10" fill="#0b0e16" stroke="#8b93b8" stroke-width="2"/>
+          <circle cx="120" cy="82" r="10" fill="#0b0e16" stroke="#8b93b8" stroke-width="2"/>
+          <path d="M138 52 L154 44 L154 62 Z" fill="#ffe78a" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="game-body">
+        <span class="game-badge">DRIVING SIM &bull; PLAYABLE + UNITY 6</span>
+        <h3 class="game-title">Ultimate Truck Driving Simulator</h3>
+        <p class="game-desc">Deliver cargo across Bangladesh in a playable browser edition with traffic, fuel, damage, weather, and missions &mdash; plus the full Unity 6 (URP) C# source for Windows and WebGL.</p>
+        <div class="game-actions">
+          <a href="truck.html" class="game-btn play">Play Now <span>&rarr;</span></a>
+          <a href="https://github.com/RezvyNakib/RezvyNakib.github.io/tree/main/TruckDrivingSimulator" target="_blank" rel="noopener" class="game-btn src">Unity Source</a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
